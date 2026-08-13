@@ -1,0 +1,21 @@
+{
+  "title": "The Green Tree",
+  "subtitle": "A Decodable Sound Family Book",
+  "theme": "Park Adventure",
+  "hero_name": "Lia",
+  "character_reference_image": "images/character_reference.png",
+  "character_profiles": [
+    {"name": "Lia", "description": "young child with a black bob, yellow cardigan, purple skirt, child-friendly flat illustration"}
+  ],
+  "hero_description": "Lia likes to read in the park.",
+  "hero_image": "",
+  "phase": 5.5,
+  "phase_name": "Sound Families / 同音不同形",
+  "phase_focus": "/ee/ spellings",
+  "sound_family": "ee",
+  "age_range": "4-7",
+  "approvals": {"design": true, "text": true},
+  "pages": [
+    {"layout": "", "image": "", "characters": ["Lia"], "sentences": ["Lia can see a green tree."]}
+  ]
+}

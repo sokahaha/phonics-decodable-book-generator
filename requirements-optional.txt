@@ -1,0 +1,3 @@
+Pillow>=10,<13
+WeasyPrint>=62,<70
+# Alternative PDF backend: playwright>=1.40,<2

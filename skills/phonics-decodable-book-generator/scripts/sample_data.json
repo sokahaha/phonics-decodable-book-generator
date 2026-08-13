@@ -1,0 +1,46 @@
+{
+  "title": "Elsa's Icy Trip",
+  "subtitle": "A Decodable Phonics Book",
+  "theme": "Frozen",
+  "hero_name": "Elsa",
+  "character_reference_image": "images/character_reference.png",
+  "character_profiles": [
+    {"name": "Elsa", "description": "long blonde braid, pale blue dress, silver snowflake cape, child-friendly flat illustration"},
+    {"name": "Bug", "description": "small round green beetle with two short antennae, child-friendly flat illustration"},
+    {"name": "Cat", "description": "small orange tabby cat with a white chest, child-friendly flat illustration"},
+    {"name": "Dog", "description": "small brown dog with floppy ears and a blue collar, child-friendly flat illustration"}
+  ],
+  "hero_description": "Elsa can make ice and snow. She is kind and brave.",
+  "hero_image": "",
+  "phase": 2,
+  "phase_name": "字母音 + CVC",
+  "phase_focus": "CVC words like cat, dog, sun, hat, pig, bug",
+  "age_range": "3-6",
+  "approvals": {"design": true, "text": true},
+  "pages": [
+    {
+      "layout": "",
+      "image": "",
+      "characters": ["Elsa", "Bug"],
+      "sentences": ["Elsa has a red cup."]
+    },
+    {
+      "layout": "text-top",
+      "image": "",
+      "characters": ["Cat", "Dog"],
+      "sentences": ["The sun is up.", "A big bug is in the mud."]
+    },
+    {
+      "layout": "",
+      "image": "",
+      "characters": ["Elsa"],
+      "sentences": ["A cat and a dog run fast."]
+    },
+    {
+      "layout": "text-top",
+      "image": "",
+      "characters": ["Elsa"],
+      "sentences": ["Elsa can hop and sit.", "She has a hot pot."]
+    }
+  ]
+}

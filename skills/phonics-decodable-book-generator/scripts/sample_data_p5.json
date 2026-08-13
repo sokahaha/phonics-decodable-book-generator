@@ -1,0 +1,38 @@
+{
+  "title": "Leo's Magic Kite",
+  "subtitle": "A Decodable Phonics Book",
+  "theme": "Park Adventure",
+  "hero_name": "Leo",
+  "character_reference_image": "images/character_reference.png",
+  "character_profiles": [
+    {"name": "Leo", "description": "young child with curly black hair, green hoodie, blue shorts, child-friendly flat illustration"},
+    {"name": "Pup", "description": "small cream-colored puppy, floppy ears, red bandana, child-friendly flat illustration"}
+  ],
+  "hero_description": "Leo likes to run and play in the park.",
+  "hero_image": "",
+  "phase": 5,
+  "phase_name": "扩展字母组合 / Magic E",
+  "phase_focus": "a-e, i-e, o-e, ay, ea, ph and wh",
+  "age_range": "3-6",
+  "approvals": {"design": true, "text": true},
+  "pages": [
+    {
+      "layout": "",
+      "image": "",
+      "characters": ["Leo"],
+      "sentences": ["Leo has a big kite.", "The kite can fly high."]
+    },
+    {
+      "layout": "text-top",
+      "image": "",
+      "characters": ["Leo", "Pup"],
+      "sentences": ["A cute pup runs on the path.", "Leo can bake a cake."]
+    },
+    {
+      "layout": "",
+      "image": "",
+      "characters": ["Leo", "Pup"],
+      "sentences": ["The sun is bright today.", "Leo and the pup play and smile."]
+    }
+  ]
+}

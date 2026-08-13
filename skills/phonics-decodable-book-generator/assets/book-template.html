@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --text: #2c2c2c;
+      --accent: #4a90e2;
+      --soft: #f4f1ea;
+      --border: #e0d8c8;
+      --marker: #e74c3c;
+      --highlight: #fff3cd;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: #eee;
+      color: var(--text);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 297mm;
+      height: 210mm;
+      padding: 18mm;
+      margin: 10px auto;
+      background: var(--bg);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page:last-child { page-break-after: auto; }
+
+    /* 封面 */
+    .cover {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #fffdf7 0%, #e8f4ff 100%);
+    }
+
+    .cover-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 253, 247, 0.48);
+      z-index: 1;
+    }
+
+    .cover > :not(.cover-art) { position: relative; z-index: 2; }
+
+    .cover h1 {
+      font-size: 56px;
+      margin: 0 0 16px;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .cover .subtitle {
+      font-size: 22px;
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .cover .hero-name {
+      display: inline-block;
+      font-size: 32px;
+      background: var(--highlight);
+      padding: 10px 28px;
+      border-radius: 30px;
+      margin-top: 10px;
+    }
+
+    .cover .meta {
+      position: absolute;
+      bottom: 24mm;
+      font-size: 16px;
+      color: #888;
+    }
+
+    /* 人物页 */
+    .character-page {
+      flex-direction: row;
+      align-items: center;
+      gap: 30mm;
+    }
+
+    .character-card {
+      flex: 1;
+      text-align: center;
+    }
+
+    .character-card h2 {
+      font-size: 42px;
+      margin: 0 0 12px;
+      color: var(--accent);
+    }
+
+    .character-card p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .character-img {
+      flex: 1;
+      height: 150mm;
+      background: #edf6ff;
+      border: 0;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 18px;
+      overflow: hidden;
+    }
+
+    .character-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Pre-reading words */
+    .words-page {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #fffdf7 0%, #f2ecff 100%);
+    }
+
+    .words-page h2 { font-size: 42px; margin: 0 0 12px; color: var(--accent); }
+    .words-page .intro { font-size: 20px; color: #555; margin: 0 0 24px; }
+    .word-cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 220mm; }
+    .word-card { min-width: 52mm; padding: 12px 16px; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(65, 45, 110, 0.12); }
+    .word-card .whole-word { display: block; font-size: 31px; font-weight: 700; color: #5a3e8d; }
+    .word-card .word-note { display: block; margin-top: 6px; font-size: 14px; color: #666; }
+
+    /* 内页 */
+    .story-page {
+      flex-direction: row;
+      gap: 18mm;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .story-page.text-top {
+      flex-direction: column;
+      gap: 10mm;
+    }
+
+    .illustration {
+      flex: 1.15 1 0;
+      aspect-ratio: 3 / 2;
+      height: auto;
+      min-height: 0;
+      background: #edf6ff;
+      border: 0;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 18px;
+      overflow: hidden;
+    }
+
+    .illustration img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .story-text {
+      flex: 0.9;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-page.text-top .story-text {
+      flex: none;
+      order: 1;
+    }
+
+    .story-page.text-top .illustration {
+      flex: none;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      min-height: 0;
+      order: 2;
+    }
+
+    .sentence {
+      font-size: 26px;
+      line-height: 2.4;
+      margin: 14px 0;
+      color: var(--text);
+    }
+
+    .reading-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: fit-content;
+      max-width: 100%;
+      justify-self: center;
+      padding: 2px 10px;
+      color: #7a5615;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .progress-stars { display: flex; gap: 3px; font-size: 21px; line-height: 1; }
+    .progress-star { color: #d8d8d8; }
+    .progress-star.lit { color: #f5bd2d; }
+
+    /* 音素标注 */
+    .word {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 2px;
+      vertical-align: baseline;
+    }
+
+    .word-text {
+      display: inline-flex;
+      align-items: baseline;
+      height: 1.25em;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .grapheme-token {
+      display: inline-flex;
+    }
+
+    .mark-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+      height: 11px;
+      margin-top: 2px;
+    }
+
+    .mark-unit.marker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--marker);
+      margin: 2px 2px 0;
+    }
+
+    .mark-unit.marker-underline {
+      width: var(--marker-width);
+      min-width: 15px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--marker);
+      margin: 4px 2px 0;
+    }
+
+    /* 不标注的高频词/变体词 */
+    .word.no-mark .word-text {
+      color: #555;
+    }
+
+    .word.bridge-word .word-text {
+      color: #7654a6;
+      background: #f0e9ff;
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
+    .character-names {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0 14px;
+    }
+
+    .character-names span {
+      padding: 5px 12px;
+      border-radius: 16px;
+      background: var(--highlight);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 页脚 */
+    .page-footer {
+      position: absolute;
+      bottom: 10mm;
+      left: 18mm;
+      right: 18mm;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .page-footer .page-number { text-align: right; }
+
+    /* 说明页 */
+    .info-page h2 {
+      font-size: 32px;
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .info-page ul {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .info-page .tip-box {
+      background: var(--highlight);
+      border-left: 5px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-top: 24px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    @media print {
+      body { background: none; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 封面 -->
+  <div class="page cover">
+    {% if cover_image %}<img class="cover-art" src="{{ cover_image }}" alt="cover illustration">{% endif %}
+    <h1>{{ title }}</h1>
+    <div class="subtitle">{{ subtitle }}</div>
+    <div class="meta">Phonics phase: {{ phase_name }} · Ages {{ age_range }}</div>
+  </div>
+
+  <!-- 人物介绍页 -->
+  <div class="page character-page">
+    <div class="character-card">
+      <h2>{{ hero_name }}{% for name in supporting_characters or [] %} &amp; {{ name }}{% endfor %}</h2>
+      <div class="character-names">
+        <span>{{ hero_name }} · child hero</span>
+        {% for name in supporting_characters or [] %}<span>{{ name }} · story friend</span>{% endfor %}
+      </div>
+      <p>{{ hero_description }}</p>
+    </div>
+    <div class="character-img">
+      {% if hero_image %}<img src="{{ hero_image }}" alt="{{ hero_name }}">{% else %}Character illustration preview{% endif %}
+    </div>
+    <div class="page-footer">
+      <span>{{ title }}</span>
+      <span>{{ hero_name }}</span>
+    </div>
+  </div>
+
+  {% if preteach_words %}
+  <!-- Pre-reading words -->
+  <div class="page words-page">
+    <h2>Words to Know</h2>
+    <p class="intro">家长先带读每个单词，再请孩子跟着读一遍。</p>
+    <div class="word-cards">
+      {% for item in preteach_words %}
+      <div class="word-card">
+        <span class="whole-word">{{ item.word }}</span>
+        <span class="word-note">{{ item.note }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="page-footer">
+      <span>{{ title }}</span>
+      <span>Words to Know</span>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- 说明页 -->
+  <div class="page info-page">
+    <h2>家长阅读指南</h2>
+    <ul>
+      <li>这是一本关于 {{ theme }} 的个性化自然拼读解码书。</li>
+      <li>{{ hero_name }}{% for name in supporting_characters or [] %} 和 {{ name }}{% endfor %} 会一起完成这场故事冒险。</li>
+      <li>本书重点：{{ phase_name }}（{{ phase_focus }}）。</li>
+      <li>规则范围：{{ coverage_label }}</li>
+      <li>圆点表示单个音素；连续横线表示一个字母组合音。</li>
+      <li>没有标注的词通常是整体认读词或人物名字，可以先带孩子整体认识。</li>
+      <li>紫色底纹是故事核心词，请先在 “Words to Know” 页带读词义和发音。</li>
+    </ul>
+    <div class="tip-box">
+      阅读小提示：先看图理解情节，再逐句指读。读到星星节点时，和孩子一起庆祝一下。
+    </div>
+    <div class="page-footer">
+      <span>{{ title }}</span>
+      <span>家长阅读指南</span>
+    </div>
+  </div>
+
+  <!-- 故事内页 -->
+  {% for page in pages %}
+  <div class="page story-page {{ page.layout }}">
+    <div class="illustration">
+      {% if page.image %}<img src="{{ page.image }}" alt="page illustration">{% else %}Story illustration preview{% endif %}
+    </div>
+    <div class="story-text">
+      {% for sentence in page.sentences %}
+      <div class="sentence">{{ sentence | safe }}</div>
+      {% endfor %}
+    </div>
+    <div class="page-footer">
+      <span>{{ title }}</span>
+      <span class="reading-progress" aria-label="{{ page.progress.stars if page.progress else 0 }} of 3 stars">
+        <span class="progress-stars" aria-hidden="true">
+          {% for star in range(1, 4) %}<span class="progress-star {% if page.progress and star <= page.progress.stars %}lit{% endif %}">★</span>{% endfor %}
+        </span>
+        {% if page.progress and page.progress.message %}<span>{{ page.progress.message }}</span>{% endif %}
+      </span>
+      <span class="page-number">Page {{ loop.index }}</span>
+    </div>
+  </div>
+  {% endfor %}
+
+  <!-- 封底 -->
+  <div class="page cover" style="background: linear-gradient(135deg, #e8f4ff 0%, #fffdf7 100%);">
+    {% if back_cover_image %}<img class="cover-art" src="{{ back_cover_image }}" alt="back cover illustration">{% endif %}
+    <h2>All Done!</h2>
+    <div class="subtitle">You finished {{ hero_name }}{% for name in supporting_characters or [] %} and {{ name }}{% endfor %}'s {{ theme }} adventure.</div>
+    <div class="hero-name">Let’s read it again tomorrow!</div>
+    <div class="meta">{{ title }}</div>
+  </div>
+
+</body>
+</html>

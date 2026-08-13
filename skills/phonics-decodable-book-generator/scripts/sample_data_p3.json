@@ -1,0 +1,38 @@
+{
+  "title": "The Ship Trip",
+  "subtitle": "A Decodable Phonics Book",
+  "theme": "Ocean Adventure",
+  "hero_name": "Leo",
+  "character_reference_image": "images/character_reference.png",
+  "character_profiles": [
+    {"name": "Leo", "description": "young child with curly black hair, striped navy shirt, yellow life vest, child-friendly flat illustration"},
+    {"name": "Fish", "description": "small silver fish with blue fins, child-friendly flat illustration"}
+  ],
+  "hero_description": "Leo loves the sea. He sails a little ship.",
+  "hero_image": "",
+  "phase": 3,
+  "phase_name": "二合字 / Digraphs",
+  "phase_focus": "sh, ch, th, ng and ai, ee, igh, oa, oo, ar",
+  "age_range": "3-6",
+  "approvals": {"design": true, "text": true},
+  "pages": [
+    {
+      "layout": "",
+      "image": "",
+      "characters": ["Leo", "Fish"],
+      "sentences": ["Leo is on a ship."]
+    },
+    {
+      "layout": "text-top",
+      "image": "",
+      "characters": ["Leo"],
+      "sentences": ["The ship has a red sail.", "A fish jumps near the boat."]
+    },
+    {
+      "layout": "",
+      "image": "",
+      "characters": ["Leo"],
+      "sentences": ["Leo can see the moon at night."]
+    }
+  ]
+}
